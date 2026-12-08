@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Godkjenn – Parkering{% endblock %}
+{% block content %}
+{% macro meta(c) %}
+  <p class="small">Sak {{ c.code }} · {{ c.nickname }} ({{ ROLE_LABELS[c.role] }}){% if c.location %} · {{ c.location }}{% endif %}</p>
+  {% if c.comment %}<p>{{ c.comment }}</p>{% endif %}
+{% endmacro %}
+
+<h1>Venter på godkjenning</h1>
+{% for c in pending %}
+<section class="item">
+  <img class="photo" src="{{ url_for('image', code=c.code) }}" alt="">
+  {{ meta(c) }}
+  <div class="row">
+    <form method="post" action="{{ url_for('approve_yes', code=c.code) }}">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}"><button>Godkjenn</button></form>
+    <form method="post" action="{{ url_for('approve_no', code=c.code) }}">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="ghost">Avvis og slett bilde</button></form>
+  </div>
+</section>
+{% else %}<p class="hint">Ingen saker venter.</p>{% endfor %}
+
+<h2>Klar for Facebook</h2>
+{% for c in unposted %}
+<section class="item">
+  <img class="photo" src="{{ url_for('image', code=c.code) }}" alt="">
+  {{ meta(c) }}
+  {% if c.fb_error %}<p class="flash">Facebook svarte: {{ c.fb_error }}</p>{% endif %}
+  {% if facebook_mode == 'page' %}
+  <form method="post" action="{{ url_for('approve_retry', code=c.code) }}">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}"><button>Publiser på nytt</button></form>
+  {% endif %}
+  <details {% if facebook_mode != 'page' %}open{% endif %}>
+    <summary>Legg ut manuelt i gruppen</summary>
+    <textarea id="t{{ c.code }}" rows="4" readonly>{{ post_text(c) }}</textarea>
+    <div class="row">
+      <button type="button" class="ghost" onclick="navigator.clipboard.writeText(document.getElementById('t{{ c.code }}').value)">Kopier tekst</button>
+      <a class="button ghost" href="{{ url_for('image', code=c.code) }}" download="bil-{{ c.code }}.jpg">Last ned bilde</a>
+    </div>
+    <form method="post" action="{{ url_for('approve_link', code=c.code) }}" class="stack">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <label>Lenke til Facebook-innlegget
+        <input name="url" type="url" placeholder="https://www.facebook.com/groups/…" required></label>
+      <button>Lagre lenke</button>
+    </form>
+  </details>
+</section>
+{% else %}<p class="hint">Ingenting å legge ut.</p>{% endfor %}
+
+<h2>Nylig behandlet</h2>
+{% for c in done %}
+<section class="item compact">
+  <p class="small">Sak {{ c.code }} · {{ c.nickname }} · {{ 'avvist' if c.status == 'rejected' else 'lagt ut' }}</p>
+  <form method="post" action="{{ url_for('approve_delete', code=c.code) }}">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="ghost">Slett</button></form>
+</section>
+{% else %}<p class="hint">Ingenting ennå.</p>{% endfor %}
+{% endblock %}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Parkering{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  {% if session.role %}
+  <nav class="nav">
+    <a href="{{ url_for('new_case') }}">Ny sak</a>
+    {% if session.role == 'admin' %}<a href="{{ url_for('approve') }}">Godkjenn</a>{% endif %}
+    <span class="spacer"></span>
+    <span class="who">{{ session.name }} · {{ ROLE_LABELS[session.role] }}</span>
+    <a href="{{ url_for('logout') }}">Logg ut</a>
+  </nav>
+  {% endif %}
+  <main>
+    {% for m in get_flashed_messages() %}<p class="flash">{{ m }}</p>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Lapp {{ case.code }}{% endblock %}
+{% block content %}
+<div class="slip">
+  <h1>Du har parkert dårlig</h1>
+  <p>Bilen din står slik at den er til besvær for andre.</p>
+  <div class="slip-body">
+    <div class="qr">{{ qr }}</div>
+    <div>
+      <p class="small">Skann koden eller gå til<br><strong>{{ url }}</strong></p>
+      <p class="small">og skriv inn tallet:</p>
+      <p class="code">{{ case.code }}</p>
+    </div>
+  </div>
+</div>
+<p class="noprint"><button onclick="window.print()">Skriv ut</button></p>
+{% endblock %}

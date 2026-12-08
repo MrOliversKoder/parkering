@@ -1,0 +1,16 @@
+services:
+  parkering:
+    stdin_open: true
+    tty: true
+    image: davidlor/python-git-app
+    restart: unless-stopped
+    environment:
+      - GIT_REPOSITORY=https://github.com/MrOliversKoder/parkering.git
+    env_file:
+      - .env
+    volumes:
+      - parkering-data:/data
+    ports:
+      - 1920:8080
+volumes:
+  parkering-data: {}

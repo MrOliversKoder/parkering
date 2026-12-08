@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Din bil – Parkering{% endblock %}
+{% block content %}
+<h1>Skriv inn koden fra lappen</h1>
+{% if message %}<p class="flash">{{ message }}</p>{% endif %}
+<form method="post" class="stack">
+  <label>Kode
+    <input name="kode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autofocus autocomplete="off">
+  </label>
+  <button>Gå til innlegget</button>
+</form>
+{% endblock %}

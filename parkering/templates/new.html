@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Ny sak – Parkering{% endblock %}
+{% block content %}
+<h1>Meld inn en bil</h1>
+<form method="post" enctype="multipart/form-data" class="stack">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <label>Bilde
+    <input type="file" name="bilde" accept="image/*" required>
+  </label>
+  <p class="hint">Ta bildet slik at nummerskiltet ikke er lesbart. Bildet legges ut i gruppen.</p>
+  <label>Sted
+    <input name="sted" maxlength="120" placeholder="F.eks. Torggata 4, to plasser">
+  </label>
+  <label>Kommentar
+    <textarea name="kommentar" rows="3" maxlength="500"></textarea>
+  </label>
+  <button>Send inn</button>
+</form>
+{% if session.role == 'member' %}
+<p class="hint">Som medlem må en admin godkjenne saken før den legges ut.</p>
+{% endif %}
+{% endblock %}

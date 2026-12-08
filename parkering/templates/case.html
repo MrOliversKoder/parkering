@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Sak {{ case.code }} – Parkering{% endblock %}
+{% block content %}
+<h1>Sak {{ case.code }}</h1>
+<img class="photo" src="{{ url_for('image', code=case.code) }}" alt="Bilde av bilen">
+<p>
+  {% if case.status == 'pending' %}Venter på godkjenning fra en admin.
+  {% elif case.status == 'rejected' %}Saken ble avvist.
+  {% elif case.fb_url %}Saken er lagt ut på Facebook.
+  {% else %}Godkjent. Den legges ut på Facebook av en admin.{% endif %}
+</p>
+{% if case.fb_error %}<p class="flash">Facebook svarte: {{ case.fb_error }}</p>{% endif %}
+{% if case.status != 'rejected' %}
+<p><a class="button" href="{{ url_for('card', code=case.code) }}">Vis lappen til frontruten</a></p>
+{% endif %}
+{% endblock %}

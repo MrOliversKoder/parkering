@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Logg inn – Parkering{% endblock %}
+{% block content %}
+<h1>Dårlig parkert?</h1>
+<p class="lead">Skriv inn gruppekoden for å melde inn en bil.</p>
+<form method="post" class="stack">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <label>Navn
+    <input name="navn" maxlength="30" required autocomplete="nickname">
+  </label>
+  <label>Gruppekode
+    <input name="kode" type="password" required autocomplete="off">
+  </label>
+  <button>Logg inn</button>
+</form>
+{% endblock %}

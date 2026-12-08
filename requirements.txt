@@ -1,0 +1,5 @@
+Flask>=3.0
+Pillow>=10.3
+requests>=2.31
+segno>=1.6
+waitress>=3.0
